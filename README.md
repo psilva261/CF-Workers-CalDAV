@@ -15,7 +15,7 @@ A CalDAV server implementation based on Cloudflare Workers + D1 + R2 + KV.
 
 ## 📋 Prerequisites
 
-- Node.js 16+ and npm
+- Node.js 22+ and npm
 - Cloudflare account (free tier works)
 - Wrangler CLI (Cloudflare's command-line tool)
 
