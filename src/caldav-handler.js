@@ -2,6 +2,22 @@
  * CalDAV protocol handler
  */
 
+// Match the first complete, single-line property while scanning forward only.
+function readProperty(body, delimiters, fallback) {
+  let start;
+  for (const match of body.matchAll(delimiters)) {
+    const token = match[0];
+    if (token[0] !== '<') {
+      start = undefined; // A line break ends the current candidate.
+    } else if (token[1] !== '/') {
+      start ??= match.index + token.length;
+    } else if (start !== undefined) {
+      return body.slice(start, match.index);
+    }
+  }
+  return fallback;
+}
+
 export class CalDAVHandler {
   constructor(env) {
     this.env = env;
@@ -170,18 +186,10 @@ export class CalDAVHandler {
   async handleMkcalendar(request, calendarId) {
     const body = await request.text();
     
-    // Parse calendar properties from request (simplified)
-    let displayName = calendarId;
-    let description = '';
-    let timezone = 'UTC';
-    let color = '#3b82f6';
-
-    // Simple XML parsing
-    const displayNameMatch = body.match(/<d:displayname>(.*?)<\/d:displayname>/i);
-    if (displayNameMatch) displayName = displayNameMatch[1];
-
-    const descMatch = body.match(/<c:calendar-description>(.*?)<\/c:calendar-description>/i);
-    if (descMatch) description = descMatch[1];
+    const displayName = readProperty(body, /<\/?d:displayname>|[\r\n\u2028\u2029]/gi, calendarId);
+    const description = readProperty(body, /<\/?c:calendar-description>|[\r\n\u2028\u2029]/gi, '');
+    const timezone = 'UTC';
+    const color = '#3b82f6';
 
     const now = Math.floor(Date.now() / 1000);
 

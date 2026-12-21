@@ -4,6 +4,7 @@
   "description": "CalDAV server implementation using Cloudflare Workers, D1, KV, and R2",
   "main": "src/index.js",
   "scripts": {
+    "test": "node --test",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "tail": "wrangler tail"
