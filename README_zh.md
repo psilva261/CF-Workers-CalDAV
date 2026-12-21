@@ -112,10 +112,9 @@ id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  # 替换为你的 KV id
 binding = "R2"
 bucket_name = "caldav-calendars"
 
-# 环境变量 - 请修改用户名和密码
+# 环境变量 - 请设置用户名和 Worker URL
 [vars]
 USERNAME = "admin"              # 修改为你的用户名
-PASSWORD = "changeme"           # ⚠️ 请修改为安全的密码！
 BASE_URL = "https://your-domain.workers.dev"  # 你的 Worker URL
 
 # 启用日志（可选）
@@ -134,7 +133,13 @@ invocation_logs = true
 wrangler deploy
 ```
 
-### 6. 测试部署
+### 6. 设置密码
+
+```bash
+npx wrangler secret put PASSWORD
+```
+
+### 7. 测试部署
 
 ```bash
 # 测试 .well-known 自动发现
@@ -288,7 +293,7 @@ wrangler r2 object delete caldav-calendars/path/to/file.ics
 
 1. **强密码** - 使用强密码，不要使用默认的 `changeme`。可以使用 python 生成安全密码
 2. **HTTPS Only** - Cloudflare Workers 自动提供 HTTPS，禁止 HTTP 访问
-3. **定期更新密码** - 定期修改 `wrangler.toml` 中的 PASSWORD 并重新部署
+3. **定期更新密码** - 定期运行 `npx wrangler secret put PASSWORD`，按提示输入新密码。
 4. **限制访问** - 可以通过 Cloudflare 的 Access 功能添加额外的安全层（IP 白名单、双因素认证）
 5. **定期备份** - 使用 `wrangler d1 export` 定期备份数据库
 6. **监控日志** - 通过 `wrangler tail` 或 Cloudflare 仪表板监控异常访问
@@ -298,7 +303,7 @@ wrangler r2 object delete caldav-calendars/path/to/file.ics
 ### 认证失败
 
 - 检查用户名和密码是否正确
-- 确保 `wrangler.toml` 中的配置已应用（重新部署）
+- 确认已部署的 Worker 使用正确的 `USERNAME`。如需重设密码，运行 `npx wrangler secret put PASSWORD`。
 
 ### 404 错误
 

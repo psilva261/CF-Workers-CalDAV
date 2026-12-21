@@ -115,7 +115,6 @@ bucket_name = "caldav-calendars"
 # Environment Variables - Please modify username and password
 [vars]
 USERNAME = "admin"              # Change to your username
-PASSWORD = "changeme"           # ⚠️ Change to a secure password!
 BASE_URL = "https://your-domain.workers.dev"  # Your Worker URL
 
 # Enable logging (optional)
@@ -134,7 +133,13 @@ invocation_logs = true
 wrangler deploy
 ```
 
-### 6. Test Deployment
+### 6. Set password
+
+```bash
+npx wrangler secret put PASSWORD
+```
+
+### 7. Test Deployment
 
 ```bash
 # Test .well-known auto-discovery
@@ -299,7 +304,7 @@ This server implements the following CalDAV methods:
 
 1. **Strong Password** - Use a strong password, don't use the default `changeme`. You can use Python to generate a secure password
 2. **HTTPS Only** - Cloudflare Workers automatically provide HTTPS, disable HTTP access
-3. **Regular Password Updates** - Periodically change the PASSWORD in `wrangler.toml` and redeploy
+3. **Regular Password Updates** - Periodically change the PASSWORD using `npx wrangler secret put PASSWORD`
 4. **Restrict Access** - Add additional security layers through Cloudflare Access (IP whitelist, two-factor authentication)
 5. **Regular Backups** - Regularly backup your database using `wrangler d1 export`
 6. **Monitor Logs** - Monitor abnormal access through `wrangler tail` or Cloudflare dashboard

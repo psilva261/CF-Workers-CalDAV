@@ -17,7 +17,6 @@ bucket_name = "caldav-calendars"
 
 [vars]
 USERNAME = "admin"
-PASSWORD = "changeme"
 BASE_URL = "https://caldav-server.your-domain.workers.dev"
 
 [observability]
